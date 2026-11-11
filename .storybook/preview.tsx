@@ -13,7 +13,6 @@ export const globalTypes = {
   theme: {
     name: 'Theme',
     description: 'Mantine color scheme',
-    defaultValue: 'light',
     toolbar: {
       icon: 'mirror',
       items: [
@@ -25,6 +24,9 @@ export const globalTypes = {
 };
 
 const preview: Preview = {
+  initialGlobals: {
+    theme: 'light',
+  },
   parameters: {
     layout: 'fullscreen',
     controls: {
@@ -42,11 +44,6 @@ export const parameters = {
   layout: 'fullscreen',
   options: {
     showPanel: false,
-    // Storybook fails to compile if `(a: any, b: any)` is added to storySort function
-    // @ts-expect-error
-    storySort: (a, b) => {
-      return a.title.localeCompare(b.title, undefined, { numeric: true });
-    },
   },
 };
 
