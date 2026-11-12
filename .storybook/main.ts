@@ -40,6 +40,7 @@ const config: StorybookConfig = {
     config.resolve = {
       ...config.resolve,
       extensionAlias: { '.js': ['.ts', '.tsx', '.js'] },
+      alias: { ...config.resolve?.alias, console: path.join(__dirname, 'native-console.ts') },
       plugins: [
         ...(config.resolve?.plugins || []),
         new TsconfigPathsPlugin({
