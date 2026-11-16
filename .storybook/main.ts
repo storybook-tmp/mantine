@@ -44,6 +44,10 @@ const config: StorybookConfig = {
     config.resolve = {
       ...config.resolve,
       extensionAlias: { '.js': ['.ts', '.tsx', '.js'] },
+      fallback: {
+        ...config.resolve?.fallback,
+        console: path.join(__dirname, 'console-shim.js'),
+      },
       plugins: [
         ...(config.resolve?.plugins || []),
         new TsconfigPathsPlugin({
