@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { TextAlignLeftIcon, TextAlignRightIcon } from '@phosphor-icons/react';
-import type { Decorator, Preview } from '@storybook/nextjs';
+import type { Decorator, Preview } from '@storybook/nextjs-vite';
 import { useGlobals } from 'storybook/preview-api';
 import { CodeHighlightAdapterProvider, createShikiAdapter } from '@mantine/code-highlight';
 import { ActionIcon, DirectionProvider, MantineProvider, useDirection } from '@mantine/core';

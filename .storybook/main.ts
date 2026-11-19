@@ -1,6 +1,6 @@
 import path, { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { StorybookConfig } from '@storybook/nextjs';
+import type { StorybookConfig } from '@storybook/nextjs-vite';
 import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -33,8 +33,22 @@ const config: StorybookConfig = {
   storySorts: [(a, b) => a.title.localeCompare(b.title, undefined, { numeric: true })],
   addons: [],
   framework: {
-    name: getAbsolutePath('@storybook/nextjs'),
+    name: getAbsolutePath('@storybook/nextjs-vite'),
     options: {},
+  },
+  viteFinal: async (config) => {
+    config.resolve = {
+      ...config.resolve,
+      alias: [
+        {
+          find: /^@(mantine|mantinex|mantine-tests|docs)\/([\w-]+)$/,
+          replacement: `${path.join(__dirname, '..')}/packages/@$1/$2/src/index.ts`,
+        },
+        { find: 'console', replacement: path.join(__dirname, 'console-shim.ts') },
+      ],
+    };
+
+    return config;
   },
   webpackFinal: async (config) => {
     config.resolve = {
