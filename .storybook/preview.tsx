@@ -42,11 +42,6 @@ export const parameters = {
   layout: 'fullscreen',
   options: {
     showPanel: false,
-    // Storybook fails to compile if `(a: any, b: any)` is added to storySort function
-    // @ts-expect-error
-    storySort: (a, b) => {
-      return a.title.localeCompare(b.title, undefined, { numeric: true });
-    },
   },
 };
 
