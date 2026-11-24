@@ -45,6 +45,10 @@ const config: StorybookConfig = {
   webpackFinal: async (config) => {
     config.resolve = {
       ...config.resolve,
+      alias: {
+        ...config.resolve?.alias,
+        console: path.join(__dirname, 'console-shim.js'),
+      },
       extensionAlias: { '.js': ['.ts', '.tsx', '.js'] },
       plugins: [
         ...(config.resolve?.plugins || []),
