@@ -1,6 +1,6 @@
 import path, { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { StorybookConfig } from '@storybook/nextjs';
+import type { StorybookConfig } from '@storybook/nextjs-vite';
 import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -33,7 +33,7 @@ const config: StorybookConfig = {
   addons: [],
   storySorts: [(a, b) => a.title.localeCompare(b.title, undefined, { numeric: true })],
   framework: {
-    name: getAbsolutePath('@storybook/nextjs'),
+    name: getAbsolutePath('@storybook/nextjs-vite'),
     options: {},
   },
   webpackFinal: async (config) => {
@@ -46,6 +46,20 @@ const config: StorybookConfig = {
           extensions: ['.ts', '.tsx', '.js'],
           configFile: path.join(__dirname, '../tsconfig.json'),
         }),
+      ],
+    };
+
+    return config;
+  },
+  viteFinal: async (config) => {
+    config.resolve = {
+      ...config.resolve,
+      alias: [
+        { find: /^@docs\/(.*)$/, replacement: getPath('packages/@docs/$1/src') },
+        { find: /^@mantine-tests\/(.*)$/, replacement: getPath('packages/@mantine-tests/$1/src') },
+        { find: /^@mantinex\/(.*)$/, replacement: getPath('packages/@mantinex/$1/src') },
+        { find: /^@mantine\/(.*)$/, replacement: getPath('packages/@mantine/$1/src') },
+        { find: /^@\/(.*)$/, replacement: getPath('apps/mantine.dev/src/$1') },
       ],
     };
 
