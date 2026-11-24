@@ -31,6 +31,13 @@ const config: StorybookConfig = {
   },
   stories: storiesPath,
   addons: [],
+  storySorts: [
+    // Storybook fails to compile if `(a: any, b: any)` is added to storySort function
+    // @ts-expect-error
+    (a, b) => {
+      return a.title.localeCompare(b.title, undefined, { numeric: true });
+    },
+  ],
   framework: {
     name: getAbsolutePath('@storybook/nextjs'),
     options: {},
