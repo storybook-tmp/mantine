@@ -31,6 +31,11 @@ const config: StorybookConfig = {
   },
   stories: storiesPath,
   addons: [],
+  storySorts: [
+    (a, b) => {
+      return a.title.localeCompare(b.title, undefined, { numeric: true });
+    },
+  ],
   framework: {
     name: getAbsolutePath('@storybook/nextjs'),
     options: {},
