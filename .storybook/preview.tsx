@@ -13,7 +13,6 @@ export const globalTypes = {
   theme: {
     name: 'Theme',
     description: 'Mantine color scheme',
-    defaultValue: 'light',
     toolbar: {
       icon: 'mirror',
       items: [
@@ -22,6 +21,10 @@ export const globalTypes = {
       ],
     },
   },
+};
+
+export const initialGlobals = {
+  theme: 'light',
 };
 
 const preview: Preview = {
